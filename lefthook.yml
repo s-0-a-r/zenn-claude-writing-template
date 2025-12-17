@@ -1,0 +1,41 @@
+# =============================================================================
+# Lefthook configuration
+# 記事公開時にスタイルガイドの分析を促す通知を表示
+# =============================================================================
+
+post-commit:
+  commands:
+    notify-published-articles:
+      run: |
+        ANALYZED_FILE=".claude/analyzed-articles"
+        unanalyzed=""
+
+        # 今回のコミットで変更された articles/*.md を取得
+        changed_files=$(git diff-tree --no-commit-id --name-only -r HEAD -- 'articles/*.md' 2>/dev/null)
+
+        if [ -z "$changed_files" ]; then
+          exit 0
+        fi
+
+        # 未分析の公開記事を検出
+        for file in $changed_files; do
+          if [ -f "$file" ] && grep -q "^published: true" "$file"; then
+            if [ ! -f "$ANALYZED_FILE" ] || ! grep -qF "$file" "$ANALYZED_FILE"; then
+              unanalyzed="$unanalyzed\n   - $file"
+            fi
+          fi
+        done
+
+        # 未分析の公開記事があれば通知
+        if [ -n "$unanalyzed" ]; then
+          echo ""
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          echo "📝 新しい記事が公開されました！"
+          echo ""
+          printf "$unanalyzed\n"
+          echo ""
+          echo "💡 Claude Code で /analyze-style を実行すると"
+          echo "   .claude/style-guide/ を更新できます"
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          echo ""
+        fi

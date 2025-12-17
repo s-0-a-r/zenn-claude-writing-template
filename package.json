@@ -1,0 +1,27 @@
+{
+  "name": "zenn-articles",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "lefthook install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s-0-a-r/zenn-articles.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/s-0-a-r/zenn-articles/issues"
+  },
+  "homepage": "https://github.com/s-0-a-r/zenn-articles#readme",
+  "dependencies": {
+    "zenn-cli": "^0.2.10"
+  },
+  "devDependencies": {
+    "lefthook": "^2.0.9"
+  }
+}
